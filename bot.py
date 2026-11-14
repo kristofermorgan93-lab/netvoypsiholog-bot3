@@ -41,7 +41,7 @@ def init_db():
         CREATE TABLE IF NOT EXISTS events (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             user_id INTEGER,
-            event_type TEXT,
+            event_type TEXT,     -- 'viewed_free' | 'clicked_pay' | 'confirmed_purchase'
             item_id TEXT,
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         )
@@ -264,6 +264,32 @@ PRACTICES = {
         'prodamus': 'https://payform.ru/ihcz147/',
         'boosty': 'https://boosty.to/evgeniy_getman/posts/f78172f4-c4ae-4c42-8d10-a35960a88351?share=post_link',
         'group_link': 'https://t.me/+mzldZA7y5X8wYTli'
+    },
+    # ===== НОВЫЙ ПРОДУКТ: БЛОКНОТ =====
+    'goals_notebook': {
+        'name': '📕 Блокнот «Цели через Тень»', 'category': 'notebook',
+        'description': """📕 *Авторский блокнот «Цели через Тень»*
+
+Это не ещё один список желаний, который пылится в столе. Это психологический проводник к твоим истинным целям.
+
+*Почему это работает:*
+✍️ *Нейропластичность.* Когда ты пишешь от руки, мозг включается совсем иначе, чем при наборе текста. Ты не просто читаешь, ты создаёшь свою реальность слово за словом.
+🔍 *Работа с Тенью.* Мы не просто ставим цели. Мы исследуем, какой страх или внутренний запрет стоит за каждой из них. Ведь часто мы боимся не провала, а успеха и его последствий.
+
+*Твой маршрут (6 шагов):*
+1️⃣ Заметить
+2️⃣ Отделить
+3️⃣ Выбрать
+4️⃣ Исследовать
+5️⃣ Подготовить
+6️⃣ Действовать
+
+*Почему 590₽?* Потому что это не просто красивая тетрадка (хотя она действительно очень стильная!), а структурированная система, которая поможет перестать бояться своих желаний и начать действовать.
+
+💰 *Цена: 590₽*""",
+        'prodamus': 'https://payform.ru/ahd1WXF/',
+        'boosty': 'https://boosty.to/evgeniy_getman/posts/47858023-e337-4e7a-92c7-6c0e0dbd1f53?share=success_publish_link',
+        'group_link': '' 
     }
 }
 
@@ -312,6 +338,7 @@ def main_menu():
         types.InlineKeyboardButton("🗝️ Тень: глубокое погружение", callback_data="practicum_shadow"),
         types.InlineKeyboardButton("📚 Все гайды", callback_data="category_guides"),
         types.InlineKeyboardButton("💰 Тетрадь Деньги=Я", callback_data="notebook_money"),
+        types.InlineKeyboardButton("📕 Блокнот Цели через Тень", callback_data="notebook_goals"),
         types.InlineKeyboardButton("🧘 Практики", callback_data="category_practices"),
         types.InlineKeyboardButton("📊 Тесты", callback_data="category_tests"),
         types.InlineKeyboardButton("ℹ️ О канале", callback_data="info")
@@ -369,9 +396,10 @@ def send_welcome(message):
 
 Что тебя интересует?
 • 🧪 *Тест на созависимость* (бесплатно)
-• 🗝️ *Тень: глубокое погружение* (новинка!)
+• 🗝️ *Практикум Тень* (новинка!)
 • 📚 *Гайды* — 990₽
 • 💰 *Тетрадь Деньги=Я* — 2490₽
+• 📕 *Блокнот Цели* — 590₽
 • 🧘 Практики и 📊 тесты"""
         bot.send_message(message.chat.id, welcome_text, parse_mode='Markdown', reply_markup=main_menu())
     else:
@@ -489,6 +517,26 @@ def callback_handler(call):
             bot.edit_message_text(text, call.message.chat.id, call.message.message_id, parse_mode='Markdown',
                                    reply_markup=payment_markup(product, "back_to_main", "◀️ В главное меню"))
 
+    # ===== НОВЫЙ БЛОКНОТ =====
+    elif call.data == "notebook_goals":
+        product = PRACTICES.get('goals_notebook')
+        if product:
+            log_event(user_id, 'clicked_pay', 'goals_notebook')
+            # Специальный текст для Бусти, так как группы нет в коде
+            text = f"""{product['description']}
+
+👇 Выбери способ оплаты:"""
+            markup = types.InlineKeyboardMarkup(row_width=1)
+            markup.add(
+                types.InlineKeyboardButton("🇷🇺 Картой РФ (Prodamus)", url=product['prodamus']),
+                types.InlineKeyboardButton("🌍 Зарубежной картой (Boosty)", url=product['boosty']),
+                types.InlineKeyboardButton("◀️ В главное меню", callback_data="back_to_main")
+            )
+            bot.edit_message_text(text, call.message.chat.id, call.message.message_id, parse_mode='Markdown',
+                                   reply_markup=markup)
+            # Подсказка для Бусти
+            bot.send_message(call.message.chat.id, "После оплаты через Boosty напишите мне @evgeniy_getman для получения материалов.")
+
     elif call.data == "info":
         info_text = """ℹ️ *О канале*
 Это пространство для твоего роста.
@@ -500,6 +548,7 @@ def callback_handler(call):
         )
         bot.edit_message_text(info_text, call.message.chat.id, call.message.message_id, parse_mode='Markdown', reply_markup=markup)
 
+    # ===== САМОПОДТВЕРЖДЕНИЕ ОПЛАТЫ =====
     elif call.data.startswith('confirm_paid_'):
         item_id = call.data.replace('confirm_paid_', '')
         log_event(user_id, 'confirmed_purchase', item_id)
@@ -513,7 +562,7 @@ def callback_handler(call):
         bot.answer_callback_query(call.id, "Хорошо, понял 🙂")
 
 # ==================================================================
-# АВТОВОРОНКА: отложенные сообщения
+# АВТОВОРОНКА
 # ==================================================================
 def run_followups():
     now = datetime.utcnow()
@@ -598,5 +647,5 @@ if __name__ == '__main__':
     scheduler.add_job(run_followups, 'interval', minutes=30)
     scheduler.start()
 
-    print("🚀 Бот с практикумом «Тень: глубокое погружение» и автоворонкой запущен...")
+    print("🚀 Бот с блокнотом и автоворонкой запущен...")
     bot.infinity_polling()
