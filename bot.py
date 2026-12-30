@@ -41,7 +41,7 @@ def init_db():
         CREATE TABLE IF NOT EXISTS events (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             user_id INTEGER,
-            event_type TEXT,     -- 'viewed_free' | 'clicked_pay' | 'confirmed_purchase'
+            event_type TEXT,
             item_id TEXT,
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         )
@@ -163,7 +163,7 @@ RESULTS = {
 }
 
 # ==================================================================
-# ВСЕ ПРОДУКТЫ
+# ВСЕ ПРОДУКТЫ (только ссылки на оплату, без групп)
 # ==================================================================
 PRACTICES = {
     'letter_to_mother': {'name': '👩‍🍼 Письмо матери', 'link': 'https://t.me/netvoipsiholog/25', 'category': 'practices'},
@@ -179,45 +179,45 @@ PRACTICES = {
 
     'codependency_guide': {
         'name': '📘 Выход из созависимости', 'category': 'guides',
-        'description': '📘 *Гайд «5 шагов выхода из созависимости»*\n\nТвой путь к свободе и здоровым отношениям.\n\n✅ PDF-гайд (20 страниц)\n✅ Аудиомедитация «Освобождение»\n✅ Дневник прогресса\n✅ Скрипты разговоров\n\n💰 *Цена: 990₽*\n\nПосле оплаты материалы выдаются в Telegram-группе',
-        'prodamus': 'https://payform.ru/7tbZAPa/',
-        'boosty': 'https://boosty.to/evgeniy_getman/posts/0b9dddb2-3b0b-45e8-9caa-e5f395c850cb?share=post_link',
-        'group_link': 'https://t.me/+aZxoSirTo6Y2ZDJi'
+        'description': '📘 *Гайд «5 шагов выхода из созависимости»*\n\nТвой путь к свободе и здоровым отношениям.\n\n✅ PDF-гайд (20 страниц)\n✅ Аудиомедитация «Освобождение»\n✅ Дневник прогресса\n✅ Скрипты разговоров\n\n💰 *Цена: 990₽ / 10€*\n\nПосле оплаты материалы придут на указанную вами почту.',
+        'prodamus_rub': 'https://payform.ru/7tbZAPa/',
+        'prodamus_eur': 'https://payform.ru/f7dllEG/'
     },
     'antiprocrastination': {
         'name': '⏳ Антипрокрастинация', 'category': 'guides',
-        'description': '⏳ *Гайд «Антипрокрастинация»*\n\nПерестань откладывать жизнь на потом.\n\n✅ PDF-гайд с техниками\n✅ Чек-лист «Мои победы»\n\n💰 *Цена: 990₽*\n\nПосле оплаты материалы выдаются в Telegram-группе',
-        'prodamus': 'https://payform.ru/5cbZALH/',
-        'boosty': 'https://boosty.to/evgeniy_getman/posts/886b6d7f-b500-478a-ae9f-96f0c7f375bd?share=post_link',
-        'group_link': 'https://t.me/+ZHEiYXGSRJE5MDJi'
+        'description': '⏳ *Гайд «Антипрокрастинация»*\n\nПерестань откладывать жизнь на потом.\n\n✅ PDF-гайд с техниками\n✅ Чек-лист «Мои победы»\n\n💰 *Цена: 990₽ / 10€*\n\nПосле оплаты материалы придут на указанную вами почту.',
+        'prodamus_rub': 'https://payform.ru/5cbZALH/',
+        'prodamus_eur': 'https://payform.ru/abdllC5/'
     },
     'antianxiety': {
         'name': '🌿 Антитревога', 'category': 'guides',
-        'description': '🌿 *Гайд «Антитревога»*\n\nПерестань жить в постоянном напряжении.\n\n✅ PDF-гайд с техниками\n\n💰 *Цена: 990₽*\n\nПосле оплаты материалы выдаются в Telegram-группе',
-        'prodamus': 'https://payform.ru/s9bZAJT/',
-        'boosty': 'https://boosty.to/evgeniy_getman/posts/eca8a389-c989-4a1b-b5c5-b047f860a998?share=post_link',
-        'group_link': 'https://t.me/+jKd96l7sxHRiOGYy'
+        'description': '🌿 *Гайд «Антитревога»*\n\nПерестань жить в постоянном напряжении.\n\n✅ PDF-гайд с техниками\n\n💰 *Цена: 990₽ / 10€*\n\nПосле оплаты материалы придут на указанную вами почту.',
+        'prodamus_rub': 'https://payform.ru/s9bZAJT/',
+        'prodamus_eur': 'https://payform.ru/hadllFN/'
     },
     'selfesteem': {
         'name': '💪 Самооценка', 'category': 'guides',
-        'description': '💪 *Гайд «Самооценка»*\n\nПерестань сомневаться в себе.\n\n✅ PDF-гайд\n✅ Чек-лист «Опора на себя»\n\n💰 *Цена: 990₽*\n\nПосле оплаты материалы выдаются в Telegram-группе',
-        'prodamus': 'https://payform.ru/ojbZAHV/',
-        'boosty': 'https://boosty.to/evgeniy_getman/posts/f9c900b1-5e28-4a42-888d-cc12b9af50dd?share=post_link',
-        'group_link': 'https://t.me/+tHhnbOtl3jRjNGUy'
+        'description': '💪 *Гайд «Самооценка»*\n\nПерестань сомневаться в себе.\n\n✅ PDF-гайд\n✅ Чек-лист «Опора на себя»\n\n💰 *Цена: 990₽ / 10€*\n\nПосле оплаты материалы придут на указанную вами почту.',
+        'prodamus_rub': 'https://payform.ru/ojbZAHV/',
+        'prodamus_eur': 'https://payform.ru/jndllH4/'
     },
     'narcissist': {
         'name': '🔍 Нарцисс: как распознать', 'category': 'guides',
-        'description': '🔍 *Гайд «Нарцисс: как распознать и не влюбиться»*\n\nКак не попасть в ловушку обаяния и не потерять себя.\n\n✅ PDF-гайд с признаками нарцисса\n✅ Чек-лист «Красные флаги»\n✅ Техники выхода из отношений с нарциссом\n\n💰 *Цена: 990₽*\n\nПосле оплаты материалы выдаются в Telegram-группе',
-        'prodamus': 'https://payform.ru/hfbZAE8/',
-        'boosty': 'https://boosty.to/evgeniy_getman/posts/9a7d13bc-e4db-4bdf-8db3-7e4be8caf6e3?share=post_link',
-        'group_link': 'https://t.me/+dvM830sJgR40YTFi'
+        'description': '🔍 *Гайд «Нарцисс: как распознать и не влюбиться»*\n\nКак не попасть в ловушку обаяния и не потерять себя.\n\n✅ PDF-гайд с признаками нарцисса\n✅ Чек-лист «Красные флаги»\n✅ Техники выхода из отношений с нарциссом\n\n💰 *Цена: 990₽ / 10€*\n\nПосле оплаты материалы придут на указанную вами почту.',
+        'prodamus_rub': 'https://payform.ru/hfbZAE8/',
+        'prodamus_eur': 'https://payform.ru/ltdllIe/'
     },
     'boundaries': {
         'name': '🛡️ Границы', 'category': 'guides',
-        'description': '🛡️ *Гайд «Границы»*\n\nКак говорить «нет» без чувства вины.\n\n✅ PDF-гайд с техниками\n✅ Чек-лист «Мои границы»\n✅ Скрипты разговоров\n\n💰 *Цена: 990₽*\n\nПосле оплаты материалы выдаются в Telegram-группе',
-        'prodamus': 'https://payform.ru/8dbZAzj/',
-        'boosty': 'https://boosty.to/evgeniy_getman/posts/0c85e8df-7271-4f5f-a186-fa9e9618dc63?share=post_link',
-        'group_link': 'https://t.me/+OjKcFbdPqaoyMGUy'
+        'description': '🛡️ *Гайд «Границы»*\n\nКак говорить «нет» без чувства вины.\n\n✅ PDF-гайд с техниками\n✅ Чек-лист «Мои границы»\n✅ Скрипты разговоров\n\n💰 *Цена: 990₽ / 10€*\n\nПосле оплаты материалы придут на указанную вами почту.',
+        'prodamus_rub': 'https://payform.ru/8dbZAzj/',
+        'prodamus_eur': 'https://payform.ru/sgdllLK/'
+    },
+    'letting_go': {
+        'name': '🕊️ Отпускание', 'category': 'guides',
+        'description': '🕊️ *Гайд «Отпускание»*\n\nКак перестать держаться за то, что уже не работает.\n\n✅ PDF-гайд с техниками\n\n💰 *Цена: 990₽ / 10€*\n\nПосле оплаты материалы придут на указанную вами почту.',
+        'prodamus_rub': 'https://payform.ru/pkckUfX/',
+        'prodamus_eur': 'https://payform.ru/5wdllNv/'
     },
     'shadow_practicum': {
         'name': '🗝️ Тень: глубокое погружение', 'category': 'practicums',
@@ -235,12 +235,11 @@ PRACTICES = {
 *Бонус:*
 🗺️ Карта Тени — отдельный PDF-файл
 
-💰 *Цена: 2490₽*
+💰 *Цена: 2490₽ / 25€*
 
-После оплаты материалы выдаются в Telegram-группе""",
-        'prodamus': 'https://payform.ru/l3ctECA/',
-        'boosty': 'https://boosty.to/evgeniy_getman/posts/a097b699-d717-440c-9fde-b38d4d15e832?share=post_link',
-        'group_link': 'https://t.me/+xahqAkcA8dRiNTMy'
+После оплаты материалы придут на указанную вами почту.""",
+        'prodamus_rub': 'https://payform.ru/l3ctECA/',
+        'prodamus_eur': 'https://payform.ru/5wdllO7/'
     },
     'money_notebook': {
         'name': '💰 Деньги = Я', 'category': 'notebook',
@@ -258,14 +257,12 @@ PRACTICES = {
 ✅ Скрипты для переговоров
 ✅ Таблица доходов и расходов
 
-💰 *Цена: 2490₽*
+💰 *Цена: 2490₽ / 25€*
 
-После оплаты материалы выдаются в Telegram-группе""",
-        'prodamus': 'https://payform.ru/ihcz147/',
-        'boosty': 'https://boosty.to/evgeniy_getman/posts/f78172f4-c4ae-4c42-8d10-a35960a88351?share=post_link',
-        'group_link': 'https://t.me/+mzldZA7y5X8wYTli'
+После оплаты материалы придут на указанную вами почту.""",
+        'prodamus_rub': 'https://payform.ru/ihcz147/',
+        'prodamus_eur': 'https://payform.ru/5wdllMO/'
     },
-    # ===== НОВЫЙ ПРОДУКТ: БЛОКНОТ =====
     'goals_notebook': {
         'name': '📕 Блокнот «Цели через Тень»', 'category': 'notebook',
         'description': """📕 *Авторский блокнот «Цели через Тень»*
@@ -273,8 +270,8 @@ PRACTICES = {
 Это не ещё один список желаний, который пылится в столе. Это психологический проводник к твоим истинным целям.
 
 *Почему это работает:*
-✍️ *Нейропластичность.* Когда ты пишешь от руки, мозг включается совсем иначе, чем при наборе текста. Ты не просто читаешь, ты создаёшь свою реальность слово за словом.
-🔍 *Работа с Тенью.* Мы не просто ставим цели. Мы исследуем, какой страх или внутренний запрет стоит за каждой из них. Ведь часто мы боимся не провала, а успеха и его последствий.
+✍️ *Нейропластичность.* Когда ты пишешь от руки, мозг включается совсем иначе, чем при наборе текста.
+🔍 *Работа с Тенью.* Мы не просто ставим цели. Мы исследуем, какой страх или внутренний запрет стоит за каждой из них.
 
 *Твой маршрут (6 шагов):*
 1️⃣ Заметить
@@ -284,12 +281,11 @@ PRACTICES = {
 5️⃣ Подготовить
 6️⃣ Действовать
 
-*Почему 590₽?* Потому что это не просто красивая тетрадка (хотя она действительно очень стильная!), а структурированная система, которая поможет перестать бояться своих желаний и начать действовать.
+💰 *Цена: 590₽ / 6€*
 
-💰 *Цена: 590₽*""",
-        'prodamus': 'https://payform.ru/ahd1WXF/',
-        'boosty': 'https://boosty.to/evgeniy_getman/posts/47858023-e337-4e7a-92c7-6c0e0dbd1f53?share=success_publish_link',
-        'group_link': '' 
+После оплаты материалы придут на указанную вами почту.""",
+        'prodamus_rub': 'https://payform.ru/ahd1WXF/',
+        'prodamus_eur': 'https://payform.ru/acdllSe/'
     }
 }
 
@@ -370,12 +366,12 @@ def guides_menu():
     return markup
 
 def payment_markup(product, back_callback, back_label):
-    markup = types.InlineKeyboardMarkup(row_width=1)
+    markup = types.InlineKeyboardMarkup(row_width=2)
     markup.add(
-        types.InlineKeyboardButton("🇷🇺 Картой РФ (Prodamus)", url=product['prodamus']),
-        types.InlineKeyboardButton("🌍 Зарубежной картой (Boosty)", url=product['boosty']),
-        types.InlineKeyboardButton(back_label, callback_data=back_callback)
+        types.InlineKeyboardButton("🇷🇺 Рубли", url=product['prodamus_rub']),
+        types.InlineKeyboardButton("🌍 Евро", url=product['prodamus_eur'])
     )
+    markup.add(types.InlineKeyboardButton(back_label, callback_data=back_callback))
     return markup
 
 # ==================================================================
@@ -472,7 +468,7 @@ def callback_handler(call):
         bot.edit_message_text("📊 *Доступные тесты:*", call.message.chat.id, call.message.message_id, parse_mode='Markdown', reply_markup=tests_menu())
 
     elif call.data == "category_guides":
-        bot.edit_message_text("📚 *Все гайды (6):*", call.message.chat.id, call.message.message_id, parse_mode='Markdown', reply_markup=guides_menu())
+        bot.edit_message_text("📚 *Все гайды (7):*", call.message.chat.id, call.message.message_id, parse_mode='Markdown', reply_markup=guides_menu())
 
     elif call.data.startswith('item_'):
         item_id = call.data.replace('item_', '')
@@ -497,7 +493,7 @@ def callback_handler(call):
         g = PRACTICES.get(gid)
         if g:
             log_event(user_id, 'clicked_pay', gid)
-            text = f"""{g['description']}\n\n👇 Выбери способ оплаты:"""
+            text = f"""{g['description']}\n\n👇 Выбери валюту для оплаты:"""
             bot.edit_message_text(text, call.message.chat.id, call.message.message_id, parse_mode='Markdown',
                                    reply_markup=payment_markup(g, "category_guides", "◀️ Ко всем гайдам"))
 
@@ -505,7 +501,7 @@ def callback_handler(call):
         product = PRACTICES.get('shadow_practicum')
         if product:
             log_event(user_id, 'clicked_pay', 'shadow_practicum')
-            text = f"""{product['description']}\n\n👇 Выбери способ оплаты:"""
+            text = f"""{product['description']}\n\n👇 Выбери валюту для оплаты:"""
             bot.edit_message_text(text, call.message.chat.id, call.message.message_id, parse_mode='Markdown',
                                    reply_markup=payment_markup(product, "back_to_main", "◀️ В главное меню"))
 
@@ -513,29 +509,17 @@ def callback_handler(call):
         product = PRACTICES.get('money_notebook')
         if product:
             log_event(user_id, 'clicked_pay', 'money_notebook')
-            text = f"""{product['description']}\n\n👇 Выбери способ оплаты:"""
+            text = f"""{product['description']}\n\n👇 Выбери валюту для оплаты:"""
             bot.edit_message_text(text, call.message.chat.id, call.message.message_id, parse_mode='Markdown',
                                    reply_markup=payment_markup(product, "back_to_main", "◀️ В главное меню"))
 
-    # ===== НОВЫЙ БЛОКНОТ =====
     elif call.data == "notebook_goals":
         product = PRACTICES.get('goals_notebook')
         if product:
             log_event(user_id, 'clicked_pay', 'goals_notebook')
-            # Специальный текст для Бусти, так как группы нет в коде
-            text = f"""{product['description']}
-
-👇 Выбери способ оплаты:"""
-            markup = types.InlineKeyboardMarkup(row_width=1)
-            markup.add(
-                types.InlineKeyboardButton("🇷🇺 Картой РФ (Prodamus)", url=product['prodamus']),
-                types.InlineKeyboardButton("🌍 Зарубежной картой (Boosty)", url=product['boosty']),
-                types.InlineKeyboardButton("◀️ В главное меню", callback_data="back_to_main")
-            )
+            text = f"""{product['description']}\n\n👇 Выбери валюту для оплаты:"""
             bot.edit_message_text(text, call.message.chat.id, call.message.message_id, parse_mode='Markdown',
-                                   reply_markup=markup)
-            # Подсказка для Бусти
-            bot.send_message(call.message.chat.id, "После оплаты через Boosty напишите мне @evgeniy_getman для получения материалов.")
+                                   reply_markup=payment_markup(product, "back_to_main", "◀️ В главное меню"))
 
     elif call.data == "info":
         info_text = """ℹ️ *О канале*
@@ -548,7 +532,6 @@ def callback_handler(call):
         )
         bot.edit_message_text(info_text, call.message.chat.id, call.message.message_id, parse_mode='Markdown', reply_markup=markup)
 
-    # ===== САМОПОДТВЕРЖДЕНИЕ ОПЛАТЫ =====
     elif call.data.startswith('confirm_paid_'):
         item_id = call.data.replace('confirm_paid_', '')
         log_event(user_id, 'confirmed_purchase', item_id)
@@ -591,7 +574,13 @@ def run_followups():
             continue
         try:
             markup = types.InlineKeyboardMarkup(row_width=1)
-            markup.add(types.InlineKeyboardButton(f"Узнать про «{product['name']}»", callback_data=f"guide_{paid_item_id}" if product['category'] == 'guides' else ("practicum_shadow" if paid_item_id == 'shadow_practicum' else "notebook_money")))
+            if product['category'] == 'guides':
+                cb = f"guide_{paid_item_id}"
+            elif paid_item_id == 'shadow_practicum':
+                cb = "practicum_shadow"
+            else:
+                cb = "notebook_money"
+            markup.add(types.InlineKeyboardButton(f"Узнать про «{product['name']}»", callback_data=cb))
             bot.send_message(
                 user_id,
                 f"Как продвигается практика? Если тема откликается — можно пойти глубже: *{product['name']}*.",
@@ -647,5 +636,5 @@ if __name__ == '__main__':
     scheduler.add_job(run_followups, 'interval', minutes=30)
     scheduler.start()
 
-    print("🚀 Бот с блокнотом и автоворонкой запущен...")
+    print("🚀 Бот запущен (Prodамус, без Boosty, без групп)...")
     bot.infinity_polling()
